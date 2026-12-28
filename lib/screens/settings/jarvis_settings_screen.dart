@@ -557,7 +557,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SegmentedButton<PersonalityArchetype>(
               segments: const [
                 ButtonSegment(
-                  value: PersonalityArchetype.jarvis,
+                  value: PersonalityArchetype.zero,
                   label: Text('ZERO', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.shield_outlined, size: 16),
                 ),
