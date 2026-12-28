@@ -224,7 +224,7 @@ class ProactiveAgentService extends ChangeNotifier {
         _currentSuggestion = ProactiveSuggestion(
           id: dedupId,
           title: 'Morning Briefing Available',
-          description: 'Ready to deliver weather, schedule, and today’s top headlines, sir.',
+          description: 'Ready to deliver weather, schedule, and today's top headlines, sir.',
           actionGoal: 'Good morning',
           spokenPrompt: "Good morning, sir. Would you like your morning briefing with today's weather, schedule, and headlines?",
           actionLabel: 'Briefing',

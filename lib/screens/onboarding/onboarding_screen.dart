@@ -419,7 +419,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           theme,
           icon: Icons.contacts_outlined,
           title: 'Contacts',
-          subtitle: '“Call Mom”-style commands',
+          subtitle: '"Call Mom"-style commands',
           onTap: () async {
             await Permission.contacts.request();
           },

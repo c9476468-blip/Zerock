@@ -670,9 +670,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 const SizedBox(height: 10),
                 Text(
                   isAgent
-                      ? '”Abre WhatsApp y manda mensaje a Mamá”\n'
-                            '”Reproduce Closer en YouTube”\n'
-                            '”Abre Ajustes y muestra info de almacenamiento”'
+                      ? '"Abre WhatsApp y manda mensaje a Mamá"\n'
+                            '"Reproduce Closer en YouTube"\n'
+                            '"Abre Ajustes y muestra info de almacenamiento"'
                       : 'Pregunta lo que quieras — dudas, ideas, código o redacción.\n'
                             'Cambia a modo Agente o Zero para control autónomo del dispositivo.',
                   textAlign: TextAlign.center,
@@ -688,10 +688,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   runSpacing: 8,
                   alignment: WrapAlignment.center,
                   children: [
-                    _suggestionChip(‘”¿Qué vuela sobre mí?”’, () => _submit(“¿Qué vuela sobre mí?”), theme),
-                    _suggestionChip(‘”Activa gestos aéreos”’, () => _submit(“Activa gestos aéreos”), theme),
-                    _suggestionChip(‘”¿Quién está en mi Wi-Fi?”’, () => _submit(“Escanea dispositivos en mi wifi”), theme),
-                    _suggestionChip(‘”Reproduce Closer en YouTube”’, () => _submit(“Reproduce Closer en YouTube”), theme),
+                    _suggestionChip('"¿Qué vuela sobre mí?"', () => _submit("¿Qué vuela sobre mí?"), theme),
+                    _suggestionChip('"Activa gestos aéreos"', () => _submit("Activa gestos aéreos"), theme),
+                    _suggestionChip('"¿Quién está en mi Wi-Fi?"', () => _submit("Escanea dispositivos en mi wifi"), theme),
+                    _suggestionChip('"Reproduce Closer en YouTube"', () => _submit("Reproduce Closer en YouTube"), theme),
                   ],
                 ),
               ],
