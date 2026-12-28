@@ -87,8 +87,8 @@ async function retryWithNextKey(isGroq, model, body) {
 
     body.model = picked.actualModel;
     var headers = { 'Content-Type': 'application/json' };
-    if (isGroq) headers['Authorization'] = 'Bearer ' + picked.apiKey;
-    var url = isGroq ? picked.endpoint : picked.endpoint + '?key=' + picked.apiKey;
+    headers['Authorization'] = 'Bearer ' + picked.apiKey;
+    var url = picked.endpoint;
 
     try {
       var res = await fetch(url, {
@@ -139,11 +139,9 @@ async function handleRequest(request) {
 
   body.model = picked.actualModel;
   var upstreamHeaders = { 'Content-Type': 'application/json' };
-  if (isGroq) {
-    upstreamHeaders['Authorization'] = 'Bearer ' + picked.apiKey;
-  }
+  upstreamHeaders['Authorization'] = 'Bearer ' + picked.apiKey;
 
-  var upstreamUrl = isGroq ? picked.endpoint : picked.endpoint + '?key=' + picked.apiKey;
+  var upstreamUrl = picked.endpoint;
 
   var upstream;
   try {
