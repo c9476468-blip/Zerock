@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../services/personality_service.dart';
 import '../../services/settings_service.dart';
@@ -266,6 +267,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   color: const Color(0xFF38BDF8),
                 ),
                 _permissionsCard(),
+                const SizedBox(height: 22),
+
+                _sectionHeader(
+                  icon: Icons.assistant_rounded,
+                  title: 'Asistente Digital por Defecto',
+                  color: const Color(0xFF00E5FF),
+                ),
+                _defaultAssistantCard(),
                 const SizedBox(height: 22),
 
                 _sectionHeader(
@@ -638,6 +647,80 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _defaultAssistantCard() {
+    const cyan = Color(0xFF00E5FF);
+    return GlassCard(
+      borderRadius: 22,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: cyan.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: cyan.withValues(alpha: 0.4)),
+                ),
+                child: const Icon(Icons.assistant_rounded, color: cyan, size: 22),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Reemplazar Google Assistant',
+                      style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      'Haz que Zero sea tu asistente por defecto en Android',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'Al activar esto, mantener presionado el boton Home o decir "Hey" abrira Zero en vez de Google Assistant.',
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontSize: 12,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () {
+                const channel = MethodChannel('com.privateagent/accessibility');
+                channel.invokeMethod('openDefaultAssistantSettings');
+              },
+              icon: const Icon(Icons.open_in_new_rounded, size: 18),
+              label: const Text('Abrir Ajustes de Asistente'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: cyan,
+                side: BorderSide(color: cyan.withValues(alpha: 0.5)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

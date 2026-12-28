@@ -861,6 +861,39 @@ class MainActivity : FlutterActivity() {
                         result.success(true)
                     }
 
+                    "openDefaultAssistantSettings" -> {
+                        try {
+                            val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                                Intent(Settings.ACTION_VOICE_INPUT_SETTINGS)
+                            } else {
+                                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
+                            }
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(intent)
+                            result.success(true)
+                        } catch (e: Exception) {
+                            try {
+                                val fallback = Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                startActivity(fallback)
+                                result.success(true)
+                            } catch (_: Exception) {
+                                result.success(false)
+                            }
+                        }
+                    }
+
+                    "isDefaultAssistant" -> {
+                        try {
+                            val flat = Settings.Secure.getString(contentResolver, "assistant")
+                            val isDefault = flat != null && flat.contains(packageName)
+                            result.success(isDefault)
+                        } catch (_: Exception) {
+                            result.success(false)
+                        }
+                    }
+
                     "getScreenSize" -> {
                         val metrics = resources.displayMetrics
                         result.success(
