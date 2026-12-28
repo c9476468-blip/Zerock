@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:intl/intl.dart';
@@ -41,6 +40,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _serviceEnabled = false;
   bool _overlayActive = false;
   bool _listening = false;
+  bool _voiceMuted = false;
   AppMode _mode = AppMode.agent;
 
   /// True while either an agent task or a chat reply is in flight.
@@ -54,22 +54,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _mode = SettingsService.instance.appMode;
 
     // Connect wake-word trigger to auto-switch into Zero HUD
+    // Only activates when the user explicitly enables always-on listening
     JarvisService.instance.onWakeWordTriggered = () {
       if (mounted && _mode != AppMode.jarvis) {
         setState(() => _mode = AppMode.jarvis);
         SettingsService.instance.setAppMode(AppMode.jarvis);
-        JarvisService.instance.speakGreeting(force: true);
       }
     };
 
+    // Only enter Jarvis HUD mode if already set — no auto-greeting, no auto-voice
     if (_mode == AppMode.jarvis) {
       JarvisService.instance.onEnterJarvisMode();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        JarvisService.instance.speakGreeting();
-      });
-    }
-    if (SettingsService.instance.jarvisAlwaysOn) {
-      JarvisService.instance.ensureAlwaysOnRunning();
     }
     _voice.listeningNotifier.addListener(_onVoiceListeningChanged);
     ProactiveAgentService.instance.addListener(_onProactiveUpdate);
@@ -219,23 +214,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        iconTheme:
-            isJarvis ? const IconThemeData(color: Color(0xFF00E5FF)) : null,
+        iconTheme: const IconThemeData(color: Color(0xFF00E5FF)),
         title: Row(
           children: [
-            Text(
-              isJarvis ? 'ZERO' : 'Zero',
-              style: isJarvis
-                  ? const TextStyle(
-                      color: Color(0xFF00E5FF),
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 2.8,
-                      fontFamily: 'monospace',
-                    )
-                  : const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.4,
-                    ),
+            const Text(
+              'ZERO',
+              style: TextStyle(
+                color: Color(0xFF00E5FF),
+                fontWeight: FontWeight.w900,
+                letterSpacing: 2.0,
+                fontFamily: 'monospace',
+                fontSize: 18,
+              ),
             ),
             const SizedBox(width: 10),
             ServiceStatusDot(enabled: _serviceEnabled),
@@ -243,19 +233,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         actions: [
           IconButton(
-            tooltip: _overlayActive
-                ? 'Ocultar burbuja flotante'
-                : 'Mostrar burbuja flotante',
-            onPressed: _toggleOverlay,
+            tooltip: _voiceMuted ? 'Activar voz' : 'Silenciar voz',
+            onPressed: () {
+              setState(() => _voiceMuted = !_voiceMuted);
+              _voice.muted = _voiceMuted;
+              if (_voiceMuted) _voice.stopSpeaking();
+            },
             icon: Icon(
-              _overlayActive ? Icons.bubble_chart : Icons.bubble_chart_outlined,
-              color: isJarvis ? const Color(0xFF00E5FF) : null,
+              _voiceMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+              color: _voiceMuted ? Colors.grey : const Color(0xFF00E5FF),
+              size: 20,
             ),
           ),
           IconButton(
             tooltip: 'Ajustes',
-            icon: Icon(Icons.settings_outlined,
-                color: isJarvis ? const Color(0xFF00E5FF) : null),
+            icon: const Icon(Icons.settings_outlined, color: Color(0xFF00E5FF), size: 20),
             onPressed: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
@@ -265,7 +257,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       body: Column(
         children: [
           _modeSwitcher(theme),
-          if (_mode != AppMode.jarvis) _alwaysOnToggle(theme),
           if (!_serviceEnabled &&
               (_mode == AppMode.agent || _mode == AppMode.jarvis))
             _serviceWarning(theme),
@@ -297,7 +288,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final isDark = theme.brightness == Brightness.dark;
 
     return Drawer(
-      backgroundColor: isDark ? const Color(0xEE090E17) : const Color(0xEEFFFFFF),
+      backgroundColor: isDark ? const Color(0xEE000000) : const Color(0xEEFFFFFF),
       elevation: 0,
       child: SafeArea(
         child: ListView(
@@ -625,77 +616,75 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _transcript(ThemeData theme) {
     if (_executor.logs.isEmpty) {
       final isAgent = _mode == AppMode.agent;
+      final isDark = theme.brightness == Brightness.dark;
+      const cyan = Color(0xFF00E5FF);
       return Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-          child: GlassCard(
-            borderRadius: 24,
-            padding: const EdgeInsets.all(26),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        theme.colorScheme.primary.withValues(alpha: 0.25),
-                        theme.colorScheme.primary.withValues(alpha: 0.05),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.04),
+                  border: Border.all(
+                    color: cyan.withValues(alpha: 0.3),
+                    width: 1.5,
+                  ),
+                ),
+                child: const Center(
+                  child: Text(
+                    'Z',
+                    style: TextStyle(
+                      color: cyan,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w900,
+                      fontFamily: 'monospace',
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                isAgent ? 'Agente Autonomo' : 'Zero IA',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.3,
+                  fontSize: 18,
+                  color: isDark ? Colors.white : Colors.black,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                isAgent
+                    ? 'Describe una tarea y Zero controlara tu telefono.'
+                    : 'Escribe cualquier pregunta o idea.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: isDark ? Colors.white54 : Colors.black54,
+                  height: 1.6,
+                  fontSize: 13,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: isAgent
+                    ? [
+                        _suggestionChip('"Abre WhatsApp"', () => _submit("Abre WhatsApp"), theme),
+                        _suggestionChip('"Reproduce en YouTube"', () => _submit("Reproduce Closer en YouTube"), theme),
+                      ]
+                    : [
+                        _suggestionChip('"Hola Zero"', () => _submit("Hola, como estas?"), theme),
+                        _suggestionChip('"Explicame algo"', () => _submit("Explicame como funciona la inteligencia artificial"), theme),
                       ],
-                    ),
-                    border: Border.all(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.4),
-                    ),
-                  ),
-                  child: Icon(
-                    isAgent ? Icons.smart_toy_rounded : Icons.chat_bubble_rounded,
-                    size: 28,
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  isAgent
-                      ? 'Agente Autónomo de Teléfono'
-                      : 'Asistente IA Privado',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.3,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  isAgent
-                      ? '"Abre WhatsApp y manda mensaje a Mamá"\n'
-                            '"Reproduce Closer en YouTube"\n'
-                            '"Abre Ajustes y muestra info de almacenamiento"'
-                      : 'Pregunta lo que quieras — dudas, ideas, código o redacción.\n'
-                            'Cambia a modo Agente o Zero para control autónomo del dispositivo.',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                    height: 1.6,
-                    fontSize: 12.5,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    _suggestionChip('"¿Qué vuela sobre mí?"', () => _submit("¿Qué vuela sobre mí?"), theme),
-                    _suggestionChip('"Activa gestos aéreos"', () => _submit("Activa gestos aéreos"), theme),
-                    _suggestionChip('"¿Quién está en mi Wi-Fi?"', () => _submit("Escanea dispositivos en mi wifi"), theme),
-                    _suggestionChip('"Reproduce Closer en YouTube"', () => _submit("Reproduce Closer en YouTube"), theme),
-                  ],
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       );
@@ -709,18 +698,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Widget _suggestionChip(String label, VoidCallback onTap, ThemeData theme) {
+    final isDark = theme.brightness == Brightness.dark;
+    const cyan = Color(0xFF00E5FF);
     return ActionChip(
       label: Text(
         label,
         style: TextStyle(
           fontSize: 11.5,
-          color: theme.colorScheme.primary,
+          color: isDark ? cyan : theme.colorScheme.primary,
           fontWeight: FontWeight.w600,
         ),
       ),
-      backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.08),
+      backgroundColor: isDark ? cyan.withValues(alpha: 0.08) : theme.colorScheme.primary.withValues(alpha: 0.08),
       side: BorderSide(
-        color: theme.colorScheme.primary.withValues(alpha: 0.25),
+        color: isDark ? cyan.withValues(alpha: 0.25) : theme.colorScheme.primary.withValues(alpha: 0.25),
         width: 0.8,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -731,112 +722,73 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _inputBar(ThemeData theme) {
     final isAgent = _mode == AppMode.agent;
     final isDark = theme.brightness == Brightness.dark;
+    const cyan = Color(0xFF00E5FF);
 
     return SafeArea(
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
         child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 4, 6, 4),
           decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF0A0A0A) : Colors.white,
             borderRadius: BorderRadius.circular(28),
-            boxShadow: [
-              BoxShadow(
-                color: isDark
-                    ? Colors.black.withValues(alpha: 0.35)
-                    : Colors.black.withValues(alpha: 0.08),
-                blurRadius: 16,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            border: Border.all(
+              color: isDark ? cyan.withValues(alpha: 0.20) : Colors.black.withValues(alpha: 0.08),
+              width: 1.0,
+            ),
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(14, 4, 6, 4),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.06)
-                      : Colors.white.withValues(alpha: 0.85),
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.14)
-                        : Colors.black.withValues(alpha: 0.08),
-                    width: 1.0,
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _inputController,
+                  enabled: !_busy,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: _submit,
+                  minLines: 1,
+                  maxLines: 4,
+                  style: TextStyle(fontSize: 14, color: isDark ? Colors.white : Colors.black),
+                  decoration: InputDecoration(
+                    hintText: _busy
+                        ? (isAgent ? 'Agente ejecutando…' : 'Pensando…')
+                        : (isAgent ? 'Describe una tarea…' : 'Escribe un mensaje…'),
+                    hintStyle: TextStyle(
+                      fontSize: 13.5,
+                      color: isDark ? Colors.white38 : Colors.black38,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _inputController,
-                        enabled: !_busy,
-                        textInputAction: TextInputAction.send,
-                        onSubmitted: _submit,
-                        minLines: 1,
-                        maxLines: 4,
-                        style: const TextStyle(fontSize: 14),
-                        decoration: InputDecoration(
-                          hintText: _busy
-                              ? (isAgent ? 'Agente ejecutando…' : 'Pensando…')
-                              : (isAgent ? 'Describe una tarea del teléfono…' : 'Pregunta lo que quieras…'),
-                          hintStyle: TextStyle(
-                            fontSize: 13.5,
-                            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
-                          ),
-                          prefixIcon: Icon(
-                            isAgent ? Icons.smart_toy_outlined : Icons.chat_bubble_outline_rounded,
-                            size: 19,
-                            color: theme.colorScheme.primary.withValues(alpha: 0.8),
-                          ),
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    IconButton(
-                      tooltip: 'Entrada de voz',
-                      onPressed: _busy ? null : _toggleListening,
-                      icon: Icon(
-                        _listening ? Icons.mic : Icons.mic_none_rounded,
-                        color: _listening ? AppTheme.danger : theme.colorScheme.primary,
-                      ),
-                    ),
-                    Container(
-                      margin: const EdgeInsets.only(right: 2),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            theme.colorScheme.primary,
-                            const Color(0xFF4F46E5),
-                          ],
-                        ),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: theme.colorScheme.primary.withValues(alpha: 0.35),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: IconButton(
-                        tooltip: isAgent ? 'Ejecutar tarea' : 'Enviar',
-                        onPressed: _busy ? null : () => _submit(_inputController.text),
-                        icon: const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 20),
-                        padding: const EdgeInsets.all(8),
-                        constraints: const BoxConstraints(),
-                      ),
-                    ),
-                  ],
+              ),
+              const SizedBox(width: 4),
+              IconButton(
+                tooltip: 'Entrada de voz',
+                onPressed: _busy ? null : _toggleListening,
+                icon: Icon(
+                  _listening ? Icons.mic : Icons.mic_none_rounded,
+                  color: _listening ? AppTheme.danger : cyan,
+                  size: 22,
                 ),
               ),
-            ),
+              Container(
+                margin: const EdgeInsets.only(right: 2),
+                decoration: BoxDecoration(
+                  color: cyan,
+                  shape: BoxShape.circle,
+                ),
+                child: IconButton(
+                  tooltip: isAgent ? 'Ejecutar tarea' : 'Enviar',
+                  onPressed: _busy ? null : () => _submit(_inputController.text),
+                  icon: const Icon(Icons.arrow_upward_rounded, color: Colors.black, size: 20),
+                  padding: const EdgeInsets.all(8),
+                  constraints: const BoxConstraints(),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -853,7 +805,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         setState(() => _mode = mode);
         SettingsService.instance.setAppMode(mode);
         if (mode == AppMode.jarvis) {
-          JarvisService.instance.speakGreeting(force: true);
+          JarvisService.instance.onEnterJarvisMode();
         } else if (previousMode == AppMode.jarvis) {
           JarvisService.instance.onExitJarvisMode();
         }

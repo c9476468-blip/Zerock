@@ -25,12 +25,19 @@ class ChatBubble extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              const Color(0xFF6366F1).withValues(alpha: 0.65),
-              const Color(0xFF4F46E5).withValues(alpha: 0.40),
-            ],
+            colors: isDark
+                ? [
+                    const Color(0xFF00E5FF).withValues(alpha: 0.15),
+                    const Color(0xFF00E5FF).withValues(alpha: 0.05),
+                  ]
+                : [
+                    const Color(0xFF6366F1).withValues(alpha: 0.65),
+                    const Color(0xFF4F46E5).withValues(alpha: 0.40),
+                  ],
           ),
-          borderColor: const Color(0xFF818CF8).withValues(alpha: 0.50),
+          borderColor: isDark
+              ? const Color(0xFF00E5FF).withValues(alpha: 0.35)
+              : const Color(0xFF818CF8).withValues(alpha: 0.50),
           textColor: Colors.white,
           child: Text(
             message.text,
@@ -48,8 +55,8 @@ class ChatBubble extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: isDark
                 ? [
-                    Colors.white.withValues(alpha: 0.09),
-                    Colors.white.withValues(alpha: 0.03),
+                    Colors.white.withValues(alpha: 0.06),
+                    Colors.white.withValues(alpha: 0.02),
                   ]
                 : [
                     Colors.white.withValues(alpha: 0.85),
@@ -57,7 +64,7 @@ class ChatBubble extends StatelessWidget {
                   ],
           ),
           borderColor: isDark
-              ? Colors.white.withValues(alpha: 0.15)
+              ? Colors.white.withValues(alpha: 0.12)
               : Colors.black.withValues(alpha: 0.08),
           textColor: theme.colorScheme.onSurface,
           header: message.step != null
@@ -77,7 +84,7 @@ class ChatBubble extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Thinking…',
+                      'Pensando…',
                       style: TextStyle(
                         fontSize: 13,
                         fontStyle: FontStyle.italic,

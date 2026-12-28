@@ -25,6 +25,9 @@ class VoiceService {
   bool _listening = false;
   Completer<void>? _speakCompleter;
 
+  /// Global voice mute — when true, all TTS calls are silently skipped.
+  bool muted = false;
+
   final ValueNotifier<bool> isSpeaking = ValueNotifier<bool>(false);
   final ValueNotifier<double> soundLevel = ValueNotifier<double>(0.0);
   final ValueNotifier<bool> listeningNotifier = ValueNotifier<bool>(false);
@@ -261,6 +264,7 @@ class VoiceService {
   }
 
   Future<void> speak(String text) async {
+    if (muted) return;
     final clean = sanitizeForSpeech(text);
     if (clean.isEmpty) return;
 

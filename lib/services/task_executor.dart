@@ -248,15 +248,11 @@ class TaskExecutor extends ChangeNotifier {
         _chatHistory.removeRange(0, 2);
       }
     } on AiException catch (e) {
-      if (fullResponseBuffer.isEmpty) {
-        logs.remove(agentMsg);
-        _log(ChatMessage.error('AI request failed: $e'));
-      }
+      logs.remove(agentMsg);
+      _log(ChatMessage.error('Error de conexion: $e'));
     } catch (e) {
-      if (fullResponseBuffer.isEmpty) {
-        logs.remove(agentMsg);
-        _log(ChatMessage.error('Chat error: $e'));
-      }
+      logs.remove(agentMsg);
+      _log(ChatMessage.error('Error del chat: $e'));
     } finally {
       _chatBusy = false;
       notifyListeners();

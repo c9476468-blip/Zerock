@@ -468,23 +468,18 @@ class LiquidGlassScaffold extends StatelessWidget {
 
     return Scaffold(
       extendBodyBehindAppBar: false,
-      backgroundColor: isJarvis
-          ? const Color(0xFF03070C)
-          : (isDark ? const Color(0xFF090E17) : const Color(0xFFF1F5F9)),
+      backgroundColor: isDark ? const Color(0xFF000000) : const Color(0xFFF1F5F9),
       drawer: drawer,
       bottomNavigationBar: bottomNavigationBar,
       appBar: appBar,
       body: Stack(
         children: [
-          // Ambient liquid background
           Positioned.fill(
             child: Container(
-              color: isJarvis
-                  ? const Color(0xFF03070C)
-                  : (isDark ? const Color(0xFF090E17) : const Color(0xFFF1F5F9)),
+              color: isDark ? const Color(0xFF000000) : const Color(0xFFF1F5F9),
             ),
           ),
-          // Luminous liquid sphere 1 (top-right ambient refraction)
+          // Subtle ambient glow (top-right)
           Positioned(
             top: -40,
             right: -40,
@@ -495,9 +490,7 @@ class LiquidGlassScaffold extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    isJarvis
-                        ? const Color(0xFF00E5FF).withValues(alpha: 0.12)
-                        : const Color(0xFF6366F1).withValues(alpha: 0.14),
+                    const Color(0xFF00E5FF).withValues(alpha: isDark ? 0.06 : 0.14),
                     Colors.transparent,
                   ],
                 ),
@@ -515,9 +508,7 @@ class LiquidGlassScaffold extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    isJarvis
-                        ? const Color(0xFFBA68C8).withValues(alpha: 0.08)
-                        : const Color(0xFF38BDF8).withValues(alpha: 0.10),
+                    const Color(0xFF38BDF8).withValues(alpha: isDark ? 0.04 : 0.10),
                     Colors.transparent,
                   ],
                 ),

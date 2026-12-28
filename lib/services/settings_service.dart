@@ -225,11 +225,11 @@ class SettingsService extends ChangeNotifier {
   /// ([AppMode.agent]), treats them as plain conversation
   /// ([AppMode.chat]), or enters voice-first hands-free ([AppMode.jarvis]).
   AppMode get appMode {
-    final raw = _prefs?.getString('ui_app_mode') ?? 'agent';
-    if (raw == 'genie') return AppMode.agent;
+    final raw = _prefs?.getString('ui_app_mode') ?? 'chat';
+    if (raw == 'genie') return AppMode.chat;
     return AppMode.values.firstWhere(
       (m) => m.name == raw,
-      orElse: () => AppMode.agent,
+      orElse: () => AppMode.chat,
     );
   }
 
@@ -257,7 +257,7 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// Whether JARVIS listens continuously like Google Home without tapping.
-  bool get jarvisAlwaysOn => _prefs?.getBool('jarvis_always_on') ?? true;
+  bool get jarvisAlwaysOn => _prefs?.getBool('jarvis_always_on') ?? false;
   Future<void> setJarvisAlwaysOn(bool value) async {
     await _prefs?.setBool('jarvis_always_on', value);
     notifyListeners();
