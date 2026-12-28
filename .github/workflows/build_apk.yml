@@ -29,8 +29,20 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Pre-download Gradle dependencies
+        working-directory: android
+        run: ./gradlew dependencies --no-daemon || true
+
       - name: Build release APK
-        run: flutter build apk --release
+        run: |
+          for attempt in 1 2 3; do
+            echo "=== Build attempt $attempt ==="
+            flutter build apk --release && exit 0
+            echo "Attempt $attempt failed, waiting 30s before retry..."
+            sleep 30
+          done
+          echo "All 3 attempts failed"
+          exit 1
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
