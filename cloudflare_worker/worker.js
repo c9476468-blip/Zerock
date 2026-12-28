@@ -144,19 +144,33 @@ async function handleRequest(request) {
   var upstreamUrl = picked.endpoint;
 
   var upstream;
-  try {
-    upstream = await fetch(upstreamUrl, {
-      method: 'POST',
-      headers: upstreamHeaders,
-      body: JSON.stringify(body),
-    });
-  } catch(e) {
-    return jsonResponse({ error: 'Upstream request failed: ' + e.message }, 502);
-  }
+  var maxRetries = 3;
+  for (var attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      upstream = await fetch(upstreamUrl, {
+        method: 'POST',
+        headers: upstreamHeaders,
+        body: JSON.stringify(body),
+      });
+    } catch(e) {
+      if (attempt === maxRetries) {
+        return jsonResponse({ error: 'Upstream request failed: ' + e.message }, 502);
+      }
+      await new Promise(function(r) { setTimeout(r, 1000 * (attempt + 1)); });
+      continue;
+    }
 
-  if (upstream.status === 429) {
-    var retryResult = await retryWithNextKey(isGroq, model, body);
-    if (retryResult) return retryResult;
+    if (upstream.status === 429) {
+      var retryResult = await retryWithNextKey(isGroq, model, body);
+      if (retryResult) return retryResult;
+    }
+
+    if (upstream.status === 503 && attempt < maxRetries) {
+      await new Promise(function(r) { setTimeout(r, 1500 * (attempt + 1)); });
+      continue;
+    }
+
+    break;
   }
 
   var responseHeaders = Object.assign({}, corsHeaders(), {
