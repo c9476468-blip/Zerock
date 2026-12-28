@@ -51,7 +51,7 @@ function pickGemini(model) {
   if (keys.length === 0) return { endpoint: '', apiKey: null, actualModel: model };
   var key = keys[geminiKeyIndex % keys.length];
   geminiKeyIndex++;
-  var actualModel = model.startsWith('gemini-') ? model : 'gemini-2.5-flash';
+  var actualModel = model.startsWith('gemini-') ? model : 'gemini-3.8-flash';
   return {
     endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
     apiKey: key,

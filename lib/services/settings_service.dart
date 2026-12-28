@@ -55,7 +55,7 @@ class SettingsService extends ChangeNotifier {
     'bridge': (
       label: 'Zero Proxy (sin API Key)',
       baseUrl: '',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.8-flash',
     ),
     'deepseek': (
       label: 'DeepSeek',
@@ -70,7 +70,7 @@ class SettingsService extends ChangeNotifier {
     'gemini': (
       label: 'Google Gemini (directo)',
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.8-flash',
     ),
     'openrouter': (
       label: 'OpenRouter',
