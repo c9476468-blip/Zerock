@@ -173,6 +173,29 @@ async function handleRequest(request) {
     break;
   }
 
+  if (upstream.status === 503 && !isGroq) {
+    var fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash'];
+    for (var f = 0; f < fallbacks.length; f++) {
+      if (fallbacks[f] === body.model) continue;
+      body.model = fallbacks[f];
+      try {
+        var fbRes = await fetch(upstreamUrl, {
+          method: 'POST',
+          headers: upstreamHeaders,
+          body: JSON.stringify(body),
+        });
+        if (fbRes.status !== 503 && fbRes.status !== 404) {
+          return new Response(fbRes.body, {
+            status: fbRes.status,
+            headers: Object.assign({}, corsHeaders(), {
+              'Content-Type': fbRes.headers.get('Content-Type') || 'application/json',
+            }),
+          });
+        }
+      } catch(e) { continue; }
+    }
+  }
+
   var responseHeaders = Object.assign({}, corsHeaders(), {
     'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
   });
