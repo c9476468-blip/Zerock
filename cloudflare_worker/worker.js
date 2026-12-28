@@ -51,7 +51,7 @@ function pickGemini(model) {
   if (keys.length === 0) return { endpoint: '', apiKey: null, actualModel: model };
   var key = keys[geminiKeyIndex % keys.length];
   geminiKeyIndex++;
-  var actualModel = model.startsWith('gemini-') ? model : 'gemini-3.8-flash';
+  var actualModel = model.startsWith('gemini-') ? model : 'gemini-2.5-flash';
   return {
     endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
     apiKey: key,
@@ -137,15 +137,22 @@ async function handleRequest(request) {
     }, 500);
   }
 
-  body.model = picked.actualModel;
   var upstreamHeaders = { 'Content-Type': 'application/json' };
   upstreamHeaders['Authorization'] = 'Bearer ' + picked.apiKey;
-
   var upstreamUrl = picked.endpoint;
 
-  var upstream;
-  var maxRetries = 3;
-  for (var attempt = 0; attempt <= maxRetries; attempt++) {
+  var modelsToTry = [picked.actualModel];
+  if (!isGroq) {
+    var fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash', 'gemini-3.8-flash'];
+    for (var f = 0; f < fallbacks.length; f++) {
+      if (fallbacks[f] !== picked.actualModel) modelsToTry.push(fallbacks[f]);
+    }
+  }
+
+  var upstream = null;
+  var lastError = '';
+  for (var m = 0; m < modelsToTry.length; m++) {
+    body.model = modelsToTry[m];
     try {
       upstream = await fetch(upstreamUrl, {
         method: 'POST',
@@ -153,10 +160,7 @@ async function handleRequest(request) {
         body: JSON.stringify(body),
       });
     } catch(e) {
-      if (attempt === maxRetries) {
-        return jsonResponse({ error: 'Upstream request failed: ' + e.message }, 502);
-      }
-      await new Promise(function(r) { setTimeout(r, 1000 * (attempt + 1)); });
+      lastError = e.message;
       continue;
     }
 
@@ -165,35 +169,15 @@ async function handleRequest(request) {
       if (retryResult) return retryResult;
     }
 
-    if (upstream.status === 503 && attempt < maxRetries) {
-      await new Promise(function(r) { setTimeout(r, 1500 * (attempt + 1)); });
+    if (upstream.status === 503 || upstream.status === 404) {
       continue;
     }
 
     break;
   }
 
-  if (upstream.status === 503 && !isGroq) {
-    var fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash'];
-    for (var f = 0; f < fallbacks.length; f++) {
-      if (fallbacks[f] === body.model) continue;
-      body.model = fallbacks[f];
-      try {
-        var fbRes = await fetch(upstreamUrl, {
-          method: 'POST',
-          headers: upstreamHeaders,
-          body: JSON.stringify(body),
-        });
-        if (fbRes.status !== 503 && fbRes.status !== 404) {
-          return new Response(fbRes.body, {
-            status: fbRes.status,
-            headers: Object.assign({}, corsHeaders(), {
-              'Content-Type': fbRes.headers.get('Content-Type') || 'application/json',
-            }),
-          });
-        }
-      } catch(e) { continue; }
-    }
+  if (!upstream) {
+    return jsonResponse({ error: 'All models failed: ' + lastError }, 502);
   }
 
   var responseHeaders = Object.assign({}, corsHeaders(), {
