@@ -147,7 +147,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               Icon(Icons.check_circle_outline, color: Colors.greenAccent, size: 20),
               SizedBox(width: 10),
-              Text('Telegram configuration saved & reloaded'),
+              Text('Configuracion de Telegram guardada y recargada'),
             ],
           ),
           duration: const Duration(seconds: 2),
@@ -171,7 +171,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               Icon(Icons.check_circle_outline, color: Colors.greenAccent, size: 20),
               SizedBox(width: 10),
-              Text('AI provider settings saved successfully'),
+              Text('Ajustes del proveedor de IA guardados'),
             ],
           ),
           duration: const Duration(seconds: 2),
@@ -246,7 +246,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 _sectionHeader(
                   icon: Icons.psychology_rounded,
-                  title: 'AI Intelligence Engine',
+                  title: 'Motor de Inteligencia IA',
                   color: const Color(0xFF818CF8),
                 ),
                 _aiProviderCard(),
@@ -254,7 +254,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 _sectionHeader(
                   icon: Icons.shield_rounded,
-                  title: 'Autonomous J.A.R.V.I.S. Core',
+                  title: 'Nucleo Autonomo Zero',
                   color: const Color(0xFF00E5FF),
                 ),
                 _jarvisCard(),
@@ -262,7 +262,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 _sectionHeader(
                   icon: Icons.security_rounded,
-                  title: 'Permissions & Telemetry Inboxes',
+                  title: 'Permisos y Bandejas',
                   color: const Color(0xFF38BDF8),
                 ),
                 _permissionsCard(),
@@ -270,7 +270,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 _sectionHeader(
                   icon: Icons.smart_toy_rounded,
-                  title: 'Device Automation Agent',
+                  title: 'Agente de Automatizacion',
                   color: const Color(0xFFA78BFA),
                 ),
                 _agentCard(),
@@ -278,7 +278,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 _sectionHeader(
                   icon: Icons.send_rounded,
-                  title: 'Telegram Remote Bridge',
+                  title: 'Puente Remoto Telegram',
                   color: const Color(0xFF0EA5E9),
                 ),
                 _telegramCard(),
@@ -286,7 +286,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 _sectionHeader(
                   icon: Icons.palette_outlined,
-                  title: 'Appearance & Visual Theme',
+                  title: 'Apariencia y Tema Visual',
                   color: const Color(0xFFF472B6),
                 ),
                 _appearanceCard(),
@@ -338,7 +338,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Model Provider Preset',
+            'Proveedor de Modelo IA',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 10),
@@ -355,9 +355,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           const SizedBox(height: 18),
+          if (_settings.useBridgeProxy)
+            Container(
+              margin: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.greenAccent.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: Colors.greenAccent.withValues(alpha: 0.4)),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 10, height: 10,
+                    decoration: const BoxDecoration(
+                      color: Colors.greenAccent,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Conectado via Zero Proxy',
+                          style: TextStyle(
+                            fontSize: 13, fontWeight: FontWeight.w700,
+                            color: Colors.greenAccent,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'No requiere API Key. Los campos de abajo son opcionales si deseas usar tu propia clave.',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           GlassTextField(
             controller: _baseUrlController,
-            labelText: 'Base URL',
+            labelText: 'URL Base',
             hintText: 'https://api.example.com/v1',
             prefixIcon: const Icon(Icons.link_rounded, size: 20),
             keyboardType: TextInputType.url,
@@ -365,7 +409,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _apiKeyController,
-            labelText: 'API key',
+            labelText: 'API Key (opcional con Zero Proxy)',
             obscureText: _obscureKey,
             prefixIcon: const Icon(Icons.vpn_key_outlined, size: 20),
             suffixIcon: IconButton(
@@ -379,7 +423,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _modelController,
-            labelText: 'Model',
+            labelText: 'Modelo',
             hintText: 'deepseek-chat',
             prefixIcon: const Icon(Icons.psychology_outlined, size: 20),
           ),
@@ -403,7 +447,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 size: 18,
               ),
               label: Text(
-                _aiDirty ? 'Save changes' : 'Saved',
+                _aiDirty ? 'Guardar cambios' : 'Guardado',
                 style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
               ),
             ),
@@ -413,7 +457,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               padding: EdgeInsets.only(top: 8),
               child: Center(
                 child: Text(
-                  'Unsaved changes — tap Save to persist your API key and model.',
+                  'Cambios sin guardar — toca Guardar para aplicar tu API key y modelo.',
                   style: TextStyle(fontSize: 11.5, color: Colors.amber),
                 ),
               ),
@@ -422,15 +466,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(height: 1),
           const SizedBox(height: 10),
           GlassSwitchTile(
-            title: 'Send system prompt',
-            subtitle: 'Recommended — teaches model precise phone action schema',
+            title: 'Enviar prompt del sistema',
+            subtitle: 'Recomendado — ensena al modelo el esquema de acciones del telefono',
             icon: Icons.code_rounded,
             value: _settings.useSystemPrompt,
             onChanged: (v) => _settings.setUseSystemPrompt(v),
           ),
           const SizedBox(height: 6),
           GlassSliderRow(
-            label: 'Temperature (Creativity)',
+            label: 'Temperatura (Creatividad)',
             value: _settings.temperature,
             min: 0,
             max: 2,
@@ -439,7 +483,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onChanged: (v) => _settings.setTemperature(v),
           ),
           GlassSliderRow(
-            label: 'Max Response Tokens',
+            label: 'Tokens Maximos de Respuesta',
             value: _settings.maxTokens.toDouble(),
             min: 256,
             max: 4096,
@@ -510,7 +554,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Row(
                           children: [
                             const Text(
-                              'J.A.R.V.I.S.',
+                              'Z.E.R.O.',
                               style: TextStyle(
                                 fontSize: 16.5,
                                 fontWeight: FontWeight.w900,
@@ -537,7 +581,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 ),
                               ),
                               child: Text(
-                                isAlwaysOn ? 'ALWAYS-ON ACTIVE' : 'STANDBY',
+                                isAlwaysOn ? 'SIEMPRE ACTIVO' : 'EN ESPERA',
                                 style: TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.w800,
@@ -552,7 +596,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'Always-on ears, studio neural voice, personality, workflows & memory',
+                          'Escucha continua, voz neural, personalidad, flujos y memoria',
                           style: TextStyle(
                             color: theme.colorScheme.onSurfaceVariant,
                             fontSize: 12,
@@ -576,17 +620,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   GlassPill(
                     icon: const Icon(Icons.mic_rounded, size: 13, color: Color(0xFF00E5FF)),
-                    label: isAlwaysOn ? 'Hands-Free Receptors' : 'Tap to Talk',
+                    label: isAlwaysOn ? 'Manos Libres' : 'Toca para Hablar',
                     color: const Color(0xFF00E5FF),
                   ),
                   GlassPill(
                     icon: const Icon(Icons.record_voice_over_rounded, size: 13, color: Color(0xFFFFD700)),
-                    label: '$voice Studio Voice',
+                    label: 'Voz $voice',
                     color: const Color(0xFFFFD700),
                   ),
                   GlassPill(
                     icon: const Icon(Icons.psychology_outlined, size: 13, color: Color(0xFFBA68C8)),
-                    label: '$persona Tone',
+                    label: 'Tono $persona',
                     color: const Color(0xFFBA68C8),
                   ),
                 ],
@@ -638,7 +682,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'App Permissions & Inboxes',
+                          'Permisos y Bandejas de la App',
                           style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w700,
@@ -646,7 +690,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'Microphone, SMS stream, Email inbox & Accessibility service',
+                          'Microfono, SMS, Email y Servicio de Accesibilidad',
                           style: TextStyle(
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: 12,
@@ -670,22 +714,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   GlassPill(
                     icon: Icon(Icons.sms_outlined, size: 13, color: Colors.blueAccent),
-                    label: 'SMS Inbox',
+                    label: 'Bandeja SMS',
                     color: Colors.blueAccent,
                   ),
                   GlassPill(
                     icon: Icon(Icons.mark_email_unread_outlined, size: 13, color: Colors.amber),
-                    label: 'Email Stream',
+                    label: 'Correo',
                     color: Colors.amber,
                   ),
                   GlassPill(
                     icon: Icon(Icons.mic_rounded, size: 13, color: Color(0xFF00E5FF)),
-                    label: 'Mic Receptor',
+                    label: 'Microfono',
                     color: Color(0xFF00E5FF),
                   ),
                   GlassPill(
                     icon: Icon(Icons.accessibility_new_rounded, size: 13, color: Color(0xFF818CF8)),
-                    label: 'Screen Touch',
+                    label: 'Control Tactil',
                     color: Color(0xFF818CF8),
                   ),
                 ],
@@ -704,16 +748,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Column(
         children: [
           GlassSliderRow(
-            label: 'Maximum Task Steps',
+            label: 'Pasos Maximos por Tarea',
             value: _settings.maxSteps.toDouble(),
             min: 3,
             max: 40,
             divisions: 37,
-            displayValue: '${_settings.maxSteps} steps',
+            displayValue: '${_settings.maxSteps} pasos',
             onChanged: (v) => _settings.setMaxSteps(v.round()),
           ),
           GlassSliderRow(
-            label: 'Step Delay Buffer',
+            label: 'Retraso entre Pasos',
             value: _settings.stepDelayMs.toDouble(),
             min: 200,
             max: 5000,
@@ -723,15 +767,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 4),
           GlassSwitchTile(
-            title: 'Skill Memory (Macro Fast Replay)',
-            subtitle: 'Replay known sequences without invoking AI model',
+            title: 'Memoria de Habilidades (Replay Rapido)',
+            subtitle: 'Repite secuencias conocidas sin usar el modelo IA',
             icon: Icons.auto_awesome_rounded,
             value: _settings.skillsEnabled,
             onChanged: (v) => _settings.setSkillsEnabled(v),
           ),
           GlassSwitchTile(
-            title: 'Spoken Voice Feedback',
-            subtitle: 'Vocalize automation progress and task results aloud',
+            title: 'Respuesta de Voz Hablada',
+            subtitle: 'Narrar el progreso de la automatizacion y resultados en voz alta',
             icon: Icons.record_voice_over_rounded,
             value: _settings.voiceFeedback,
             onChanged: (v) => _settings.setVoiceFeedback(v),
@@ -752,8 +796,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GlassSwitchTile(
-            title: 'Enable Telegram Remote Bridge',
-            subtitle: running ? 'Bot actively polling for commands' : 'Bot service stopped',
+            title: 'Activar Puente Remoto Telegram',
+            subtitle: running ? 'Bot activamente buscando comandos' : 'Servicio de bot detenido',
             icon: Icons.send_rounded,
             value: _settings.telegramEnabled,
             onChanged: (v) async {
@@ -768,7 +812,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _tokenController,
-            labelText: 'Telegram Bot Token (from @BotFather)',
+            labelText: 'Token del Bot Telegram (de @BotFather)',
             obscureText: _obscureToken,
             prefixIcon: const Icon(Icons.key_outlined, size: 20),
             suffixIcon: IconButton(
@@ -782,8 +826,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           GlassTextField(
             controller: _chatsController,
-            labelText: 'Allowed Chat IDs',
-            hintText: 'Comma-separated (leave empty for auto-pairing)',
+            labelText: 'IDs de Chat Permitidos',
+            hintText: 'Separados por coma (vacio para auto-emparejamiento)',
             prefixIcon: const Icon(Icons.group_outlined, size: 20),
           ),
           const SizedBox(height: 14),
@@ -805,7 +849,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 size: 18,
               ),
               label: Text(
-                _telegramDirty ? 'Save Telegram settings' : 'Telegram saved',
+                _telegramDirty ? 'Guardar ajustes Telegram' : 'Telegram guardado',
                 style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
               ),
             ),
@@ -828,7 +872,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Paired Owner Device',
+                          'Dispositivo Vinculado',
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -853,14 +897,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     ),
                     icon: const Icon(Icons.link_off_rounded, size: 15),
-                    label: const Text('Unpair', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                    label: const Text('Desvincular', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
                     onPressed: () async {
                       await _settings.setTelegramOwnerChatId('');
                       if (!mounted) return;
                       setState(() {});
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: const Text('Telegram owner pairing unlinked'),
+                          content: const Text('Vinculo de propietario Telegram eliminado'),
                           duration: const Duration(seconds: 2),
                           behavior: SnackBarBehavior.floating,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -888,7 +932,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Status: Unpaired',
+                          'Estado: Sin vincular',
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -896,7 +940,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         ),
                         Text(
-                          'Send /start or /pair to your bot in Telegram to auto-pair, or enter Chat IDs above.',
+                          'Envia /start o /pair a tu bot en Telegram para vincular, o ingresa los Chat IDs arriba.',
                           style: TextStyle(
                             fontSize: 11,
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -921,7 +965,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Theme Preference',
+            'Preferencia de Tema',
             style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
@@ -930,7 +974,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Expanded(
                 child: _themeOption(
                   mode: ThemeMode.system,
-                  label: 'System',
+                  label: 'Sistema',
                   icon: Icons.brightness_auto_rounded,
                 ),
               ),
@@ -938,7 +982,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Expanded(
                 child: _themeOption(
                   mode: ThemeMode.light,
-                  label: 'Light',
+                  label: 'Claro',
                   icon: Icons.light_mode_rounded,
                 ),
               ),
@@ -946,7 +990,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Expanded(
                 child: _themeOption(
                   mode: ThemeMode.dark,
-                  label: 'Dark',
+                  label: 'Oscuro',
                   icon: Icons.dark_mode_rounded,
                 ),
               ),

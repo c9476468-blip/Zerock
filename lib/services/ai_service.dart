@@ -78,7 +78,7 @@ class JarvisIntent {
         lower.contains('what is this') ||
         lower.contains('scan this') ||
         lower.contains('inspect this') ||
-        lower.contains('jarvis eye') ||
+        lower.contains('jarvis eye') || lower.contains('zero eye') || lower.contains('ojo de zero') ||
         lower.contains('what do you see')) {
       return JarvisIntent(
         type: JarvisIntentType.vision,

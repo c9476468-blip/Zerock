@@ -410,21 +410,22 @@ Output ONLY a JSON array of strings:
         ? userQuestion!
         : 'Describe the current screen and what action options are visible.';
 
+    final operatorName = SettingsService.instance.operatorName;
     final prompt = '''
-You are Jarvis. You are inspecting the user's active Android smartphone screen.
-Current screen UI hierarchy dump:
+Eres Zero. Estas inspeccionando la pantalla activa del smartphone Android del usuario.
+Volcado de jerarquia UI de la pantalla actual:
 $dump
 
-User Question: "$query"
+Pregunta del usuario: "$query"
 
-Explain clearly and concisely in natural spoken English (2 to 3 sentences) what is on the screen and what the user can do next. Always address the user as "sir".
+Explica de forma clara y concisa en espanol natural (2 a 3 oraciones) que hay en la pantalla y que puede hacer el usuario. Siempre dirigete al usuario como "$operatorName".
 ''';
 
     try {
       final reply = await AiService.instance.chat(message: prompt);
       return reply.trim();
     } catch (_) {
-      return 'I can see the active screen elements, sir. Let me know what specific action you would like me to take on it.';
+      return 'Puedo ver los elementos de la pantalla activa. Dime que accion especifica quieres que realice.';
     }
   }
 

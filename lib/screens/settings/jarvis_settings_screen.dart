@@ -1207,8 +1207,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       )
                     : const Icon(Icons.remove_red_eye_outlined, size: 18),
                 label: Text(vision.isInspecting
-                    ? 'Scanning Optical Target...'
-                    : 'Test Jarvis Eye Snapshot'),
+                    ? 'Escaneando objetivo optico...'
+                    : 'Probar Zero Eye'),
                 onPressed: vision.isInspecting
                     ? null
                     : () async {
@@ -1443,8 +1443,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.radar, color: Color(0xFF00E676)),
-              title: const Text('Airspace & Satellite Radar'),
-              subtitle: const Text('"Jarvis, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
+              title: const Text('Radar Aereo y Satelital'),
+              subtitle: const Text('"Zero, que vuela sobre mi?" — Vuelos ADS-B en vivo y pasos de la ISS'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E676).withValues(alpha: 0.15),
@@ -1643,7 +1643,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'No macros recorded yet. Tap "Start Recording" or say "Jarvis, record macro <name>" to demonstrate an autonomous skill.',
+                  'Sin macros grabados. Toca "Iniciar Grabacion" o di "Zero, grabar macro <nombre>" para demostrar una habilidad autonoma.',
                   style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
                 ),
               )
@@ -2061,11 +2061,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Autonomous Proactive Voice Prompts',
+                'Avisos Proactivos Autonomos de Voz',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Jarvis speaks aloud to prompt you about night mode, study sessions, upcoming meetings, and remaining to-dos',
+                'Zero habla en voz alta para avisarte sobre modo nocturno, sesiones de estudio, reuniones y pendientes',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisAutoSpeakEnabled,
@@ -2079,11 +2079,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  'Hands-Free Voice Confirmation',
+                  'Confirmacion de Voz Manos Libres',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
                 subtitle: const Text(
-                  'Jarvis opens an active listening window after asking a question so you can reply "Yes" or "No" without touching the device',
+                  'Zero abre una ventana de escucha activa despues de hacer una pregunta para que respondas "Si" o "No" sin tocar el dispositivo',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveVoiceConfirmationEnabled,
@@ -2094,7 +2094,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const Divider(height: 20),
               const Text(
-                'AUTONOMOUS TIME & SCHEDULE TRIGGERS',
+                'DISPARADORES AUTONOMOS DE TIEMPO Y HORARIO',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -2106,11 +2106,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '🌙 Night Mode Auto-Speak',
+                  '🌙 Modo Nocturno Auto-Voz',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  '"It\'s night time, sir. Should I turn on the night mode?" (9:00 PM – 11:30 PM)',
+                  '"Es de noche. Activo el modo nocturno?" (9:00 PM - 11:30 PM)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveNightModePrompt,
@@ -2122,11 +2122,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '📚 Study & Focus Protocol Prompt',
+                  '📚 Protocolo de Estudio y Enfoque',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Asks to engage Study Protocol and silence distractions during afternoon focus sessions (2:00 PM – 4:30 PM)',
+                  'Activa el protocolo de estudio y silencia distracciones durante sesiones de enfoque (2:00 PM - 4:30 PM)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveStudyPrompt,
@@ -2138,11 +2138,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '📅 Upcoming Meeting & Calendar Reminders',
+                  '📅 Recordatorios de Reuniones y Calendario',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Warns 15–30m before scheduled calendar events with briefing & traffic check',
+                  'Avisa 15-30 min antes de eventos del calendario con resumen y estado del trafico',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveMeetingReminders,
@@ -2154,11 +2154,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '📋 Remaining Tasks Review',
+                  '📋 Revision de Tareas Pendientes',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Evening check-in on remaining high-priority agenda items (5:00 PM – 7:30 PM)',
+                  'Revision vespertina de pendientes de alta prioridad (5:00 PM - 7:30 PM)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveTaskReminderPrompt,
@@ -2170,11 +2170,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '☀️ Morning Briefing Routine',
+                  '☀️ Rutina de Briefing Matutino',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Asks to deliver weather, calendar & top headlines upon waking (7:00 AM – 9:30 AM)',
+                  'Ofrece entregar clima, calendario y noticias principales al despertar (7:00 AM - 9:30 AM)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveMorningBriefingPrompt,
@@ -2186,11 +2186,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text(
-                  '🔋 Low Battery Telemetry Warning',
+                  '🔋 Alerta de Bateria Baja',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Warns when battery drops below 20% and offers to engage Battery Saver protocol',
+                  'Avisa cuando la bateria baja del 20% y ofrece activar el protocolo de ahorro de bateria',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveBatteryAlert,
@@ -2201,7 +2201,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const Divider(height: 24),
               const Text(
-                'TEST PROACTIVE AUTONOMOUS PROMPTS',
+                'PROBAR AVISOS PROACTIVOS AUTONOMOS',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -2211,7 +2211,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const SizedBox(height: 4),
               const Text(
-                'Tap any prompt to test Jarvis speaking aloud and awaiting your hands-free voice confirmation ("Yes" / "No"):',
+                'Toca cualquier aviso para probar a Zero hablando en voz alta y esperando tu confirmacion de voz ("Si" / "No"):',
                 style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
               const SizedBox(height: 10),
@@ -2221,12 +2221,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 children: [
                   OutlinedButton.icon(
                     icon: const Icon(Icons.nightlight_round, size: 14),
-                    label: const Text('Test Night Mode', style: TextStyle(fontSize: 12)),
+                    label: const Text('Probar Modo Nocturno', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('night');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Night Mode auto-speak... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Probando modo nocturno... Di "Si" o "No" a Zero.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2234,12 +2234,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.menu_book, size: 14),
-                    label: const Text('Test Study Protocol', style: TextStyle(fontSize: 12)),
+                    label: const Text('Probar Estudio', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('study');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Study Protocol prompt... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Probando protocolo de estudio... Di "Si" o "No" a Zero.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2247,12 +2247,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.calendar_today, size: 14),
-                    label: const Text('Test Meeting Alert', style: TextStyle(fontSize: 12)),
+                    label: const Text('Probar Reunion', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('meeting');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Meeting Alert... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Probando alerta de reunion... Di "Si" o "No" a Zero.'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2260,12 +2260,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.check_circle_outline, size: 14),
-                    label: const Text('Test Tasks Review', style: TextStyle(fontSize: 12)),
+                    label: const Text('Probar Tareas', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('todo');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Tasks Review... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Probando revision de tareas... Di "Si" o "No" a Zero.'),
                           duration: Duration(seconds: 3),
                         ),
                       );

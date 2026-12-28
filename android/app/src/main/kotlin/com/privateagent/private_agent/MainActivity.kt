@@ -450,6 +450,8 @@ class MainActivity : FlutterActivity() {
         try {
             val audio = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
             audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0)
+            audio.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, AudioManager.ADJUST_MUTE, 0)
+            audio.adjustStreamVolume(AudioManager.STREAM_SYSTEM, AudioManager.ADJUST_MUTE, 0)
         } catch (_: Exception) {}
     }
 
@@ -457,6 +459,8 @@ class MainActivity : FlutterActivity() {
         try {
             val audio = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
             audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0)
+            audio.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, AudioManager.ADJUST_UNMUTE, 0)
+            audio.adjustStreamVolume(AudioManager.STREAM_SYSTEM, AudioManager.ADJUST_UNMUTE, 0)
         } catch (_: Exception) {}
     }
 
@@ -479,13 +483,13 @@ class MainActivity : FlutterActivity() {
             val intent = recognitionIntent ?: buildRecognitionIntent()
             muteBeepTone()
             recognizer.startListening(intent)
-            mainHandler.postDelayed({ unmuteBeepTone() }, 600L)
+            mainHandler.postDelayed({ unmuteBeepTone() }, 1200L)
             android.util.Log.i("ZERO_VOICE", "restartRunnable: recognizer restarted cleanly")
         } catch (e: Exception) {
             android.util.Log.e("ZERO_VOICE", "restartRunnable failed: ${e.message}")
             unmuteBeepTone()
             safeCancelAndDestroy()
-            scheduleRestart(500L)
+            scheduleRestart(1500L)
         }
     }
 
@@ -548,10 +552,10 @@ class MainActivity : FlutterActivity() {
             safeCancelAndDestroy()
             val delay = when (error) {
                 SpeechRecognizer.ERROR_NO_MATCH,
-                SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> 350L
+                SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> 1500L
                 SpeechRecognizer.ERROR_RECOGNIZER_BUSY,
-                SpeechRecognizer.ERROR_CLIENT -> 500L
-                else -> 600L
+                SpeechRecognizer.ERROR_CLIENT -> 2000L
+                else -> 1500L
             }
             scheduleRestart(delay)
         }
@@ -574,7 +578,7 @@ class MainActivity : FlutterActivity() {
             }
 
             if (isContinuousListening) {
-                scheduleRestart(300L)
+                scheduleRestart(1500L)
             } else {
                 mainHandler.post {
                     speechChannel?.invokeMethod("onSpeechStatus", "notListening")
@@ -618,7 +622,7 @@ class MainActivity : FlutterActivity() {
 
         override fun onEndOfSegmentedSession() {
             if (isContinuousListening) {
-                scheduleRestart(300L)
+                scheduleRestart(1500L)
             }
         }
 
@@ -656,7 +660,7 @@ class MainActivity : FlutterActivity() {
                 recognitionIntent = intent
                 muteBeepTone()
                 recognizer.startListening(intent)
-                mainHandler.postDelayed({ unmuteBeepTone() }, 600L)
+                mainHandler.postDelayed({ unmuteBeepTone() }, 1200L)
                 speechChannel?.invokeMethod("onSpeechStatus", "listening")
             } catch (e: Exception) {
                 unmuteBeepTone()
@@ -1008,12 +1012,12 @@ class MainActivity : FlutterActivity() {
                     }
 
                     // ---------------------------------------------------------
-                    // Jarvis Eye Optical Scanner (Camera Capture)
+                    // Zero Eye Optical Scanner (Camera Capture)
                     // ---------------------------------------------------------
                     "captureCameraPhoto" -> {
                         try {
                             val photoDir = File(cacheDir, "camera_snapshots").apply { mkdirs() }
-                            val photoFile = File(photoDir, "jarvis_eye_${System.currentTimeMillis()}.jpg")
+                            val photoFile = File(photoDir, "zero_eye_${System.currentTimeMillis()}.jpg")
                             currentPhotoPath = photoFile.absolutePath
                             val photoUri = FileProvider.getUriForFile(
                                 this,
