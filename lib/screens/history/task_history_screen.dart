@@ -37,16 +37,16 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Clear history?'),
-        content: const Text('All recorded task runs will be deleted.'),
+        title: const Text('Borrar historial?'),
+        content: const Text('Todas las ejecuciones de tareas grabadas se eliminaran.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Clear'),
+            child: const Text('Borrar'),
           ),
         ],
       ),
@@ -60,11 +60,11 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
     final entries = _executor.historyEntries;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Task History'),
+        title: const Text('Historial de Tareas'),
         actions: [
           if (entries.isNotEmpty)
             IconButton(
-              tooltip: 'Clear all',
+              tooltip: 'Borrar todo',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: _clearAll,
             ),
@@ -78,11 +78,11 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                   Icon(Icons.history_toggle_off,
                       size: 48, color: theme.colorScheme.outline),
                   const SizedBox(height: 12),
-                  Text('No tasks yet',
+                  Text('Sin tareas aun',
                       style: theme.textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Text('Run your first task from the home screen.',
+                  Text('Ejecuta tu primera tarea desde la pantalla principal.',
                       style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant)),
                 ],
@@ -129,7 +129,7 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              '$date • ${entry.steps} step(s)'
+              '$date • ${entry.steps} paso(s)'
               '${duration != null ? ' • ${duration.inSeconds}s' : ''}',
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
@@ -142,13 +142,13 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
               alignment: Alignment.centerRight,
               child: TextButton.icon(
                 onPressed: () => SharePlus.instance.share(ShareParams(
-                  text: 'Task: ${entry.goal}\n'
-                      'Status: ${entry.status.name} • ${entry.steps} steps\n\n'
+                  text: 'Tarea: ${entry.goal}\n'
+                      'Estado: ${entry.status.name} • ${entry.steps} pasos\n\n'
                       '${entry.logs.join('\n')}',
-                  subject: 'PrivateAgent task log',
+                  subject: 'Zero registro de tarea',
                 )),
                 icon: const Icon(Icons.share_outlined, size: 16),
-                label: const Text('Share log'),
+                label: const Text('Compartir log'),
               ),
             ),
             Container(
@@ -159,7 +159,7 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: SelectableText(
-                entry.logs.isEmpty ? '(no logs)' : entry.logs.join('\n'),
+                entry.logs.isEmpty ? '(sin registros)' : entry.logs.join('\n'),
                 style: const TextStyle(
                     fontFamily: 'monospace', fontSize: 11, height: 1.5),
               ),

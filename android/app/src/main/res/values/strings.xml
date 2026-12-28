@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PrivateAgent</string>
-    <string name="accessibility_service_label">PrivateAgent Screen Control</string>
-    <string name="accessibility_service_description">PrivateAgent uses this service to read the current screen layout and perform taps, swipes, scrolling and typing on your behalf when you ask it to automate a task. No screen content leaves your device except when sent to the AI provider you configured. Disable this service at any time to stop all automation.</string>
+    <string name="app_name">Zero</string>
+    <string name="accessibility_service_label">Zero Control de Pantalla</string>
+    <string name="accessibility_service_description">Zero usa este servicio para leer la pantalla actual y realizar toques, deslizamientos, desplazamientos y escritura en tu nombre cuando le pides automatizar una tarea. Ningún contenido de pantalla sale de tu dispositivo excepto cuando se envía al proveedor de IA que configuraste. Desactiva este servicio en cualquier momento para detener toda automatización.</string>
 </resources>

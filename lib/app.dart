@@ -65,12 +65,12 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: PrivateAgentApp.navigatorKey,
-      title: 'PrivateAgent',
+      title: 'Zero',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: _settings.themeMode,
-      home: _settings.onboardingComplete
+      home: (_settings.onboardingComplete || _settings.useBridgeProxy)
           ? const HomeScreen()
           : OnboardingScreen(onFinished: () => setState(() {})),
     );

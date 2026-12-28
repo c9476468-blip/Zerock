@@ -187,7 +187,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text(
-          'Settings',
+          'Ajustes',
           style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.3),
         ),
         backgroundColor: Colors.transparent,

@@ -41,10 +41,10 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('App Permissions'),
+        title: const Text('Permisos de la App'),
         actions: [
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: 'Actualizar',
             icon: const Icon(Icons.refresh_rounded),
             onPressed: () => _service.refresh(),
           ),
@@ -91,7 +91,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '$granted of $total Permissions Active',
+                                  '$granted de $total Permisos Activos',
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
@@ -100,8 +100,8 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                                 const SizedBox(height: 2),
                                 Text(
                                   granted == total
-                                      ? 'All systems fully authorized for autonomous operation.'
-                                      : 'Some capabilities require user permission to function.',
+                                      ? 'Todos los sistemas autorizados para operacion autonoma.'
+                                      : 'Algunas funciones requieren permisos del usuario.',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
                                     fontSize: 12,
@@ -130,13 +130,13 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           Expanded(
                             child: FilledButton.icon(
                               icon: const Icon(Icons.done_all_rounded, size: 18),
-                              label: const Text('Grant Core Permissions'),
+                              label: const Text('Otorgar Permisos Basicos'),
                               onPressed: () async {
                                 await _service.requestAllCorePermissions();
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
-                                      content: Text('Permissions requested'),
+                                      content: Text('Permisos solicitados'),
                                       duration: Duration(seconds: 2),
                                     ),
                                   );
@@ -153,7 +153,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               const SizedBox(height: 20),
 
               // Permissions List
-              _sectionTitle('Communications & Inboxes'),
+              _sectionTitle('Comunicaciones y Bandejas'),
               for (final p in _service.permissions.where(
                 (p) =>
                     p.type == AppPermissionType.sms ||
@@ -166,7 +166,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               ],
 
               const SizedBox(height: 14),
-              _sectionTitle('Core Voice & Automation'),
+              _sectionTitle('Voz y Automatizacion'),
               for (final p in _service.permissions.where(
                 (p) =>
                     p.type == AppPermissionType.microphone ||
@@ -181,7 +181,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 icon: const Icon(Icons.settings_outlined, size: 18),
-                label: const Text('Open System App Settings'),
+                label: const Text('Abrir Ajustes del Sistema'),
                 onPressed: () => _service.openAppInfo(),
               ),
             ],
@@ -257,7 +257,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           ),
                         ),
                         child: Text(
-                          p.isGranted ? 'GRANTED' : (p.isSystemSettingsOnly ? 'CONFIGURE' : 'REQUIRED'),
+                          p.isGranted ? 'ACTIVO' : (p.isSystemSettingsOnly ? 'CONFIGURAR' : 'REQUERIDO'),
                           style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
@@ -293,7 +293,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           size: 14,
                         ),
                         label: Text(
-                          p.isSystemSettingsOnly ? 'Open Settings' : 'Grant Permission',
+                          p.isSystemSettingsOnly ? 'Abrir Ajustes' : 'Otorgar Permiso',
                           style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
                         ),
                         onPressed: () async {

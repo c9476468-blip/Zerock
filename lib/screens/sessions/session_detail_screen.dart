@@ -69,7 +69,7 @@ class _SessionDetailScreenState extends State<SessionDetailScreen> {
 
     if (entry == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Session')),
+        appBar: AppBar(title: const Text('Sesion')),
         body: Center(
           child: Text('This session was deleted.',
               style: theme.textTheme.bodyMedium),

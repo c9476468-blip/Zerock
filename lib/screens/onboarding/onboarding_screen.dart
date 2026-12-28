@@ -6,8 +6,6 @@ import '../../services/screen_automation_service.dart';
 import '../../services/settings_service.dart';
 import '../../theme/app_theme.dart';
 
-/// Multi-page first-run guide: welcome, accessibility setup, AI provider
-/// setup and runtime permissions.
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onFinished;
   const OnboardingScreen({super.key, required this.onFinished});
@@ -25,7 +23,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   int _page = 0;
   bool _serviceEnabled = false;
-  String _provider = 'deepseek';
+  String _provider = 'bridge';
 
   @override
   void initState() {
@@ -124,12 +122,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         duration: const Duration(milliseconds: 300),
                         curve: Curves.easeOutCubic,
                       ),
-                      child: const Text('Back'),
+                      child: const Text('Atras'),
                     ),
                   const Spacer(),
                   FilledButton(
                     onPressed: _next,
-                    child: Text(_page == 3 ? 'Get Started' : 'Continue'),
+                    child: Text(_page == 3 ? 'Comenzar' : 'Continuar'),
                   ),
                 ],
               ),
@@ -177,40 +175,40 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.shield_outlined,
-      title: 'Meet J.A.R.V.I.S.',
-      subtitle: 'Your next-generation Stark autonomous AI companion & phone co-pilot. '
-          'Voice-first intelligence, mid-air air gestures, live charging telemetry, '
-          'and autonomous device automation.',
+      title: 'Conoce a Zero',
+      subtitle: 'Tu asistente de IA personal de siguiente generacion. '
+          'Inteligencia por voz, gestos en el aire, telemetria en tiempo real '
+          'y automatizacion autonoma del dispositivo.',
       children: [
         _featureRow(
           theme,
           Icons.record_voice_over_rounded,
-          'Hands-Free Voice Intelligence',
-          'Speak naturally with British neural voice, daily calendar & agenda briefings, and full phone actions.',
+          'Inteligencia por Voz',
+          'Habla de forma natural con voz neuronal en espanol, briefings diarios y acciones completas del telefono.',
         ),
         _featureRow(
           theme,
           Icons.pan_tool_rounded,
-          'Iron Man Zero-Touch Air Gestures',
-          'Wave your hand in mid-air to skip music, hover to pause/play, or double-wave to capture screenshots.',
+          'Gestos en el Aire',
+          'Mueve la mano para saltar musica, pausar/reproducir o hacer capturas de pantalla.',
         ),
         _featureRow(
           theme,
           Icons.view_in_ar_rounded,
-          'Dual 3D Hologram HUD',
-          'Switch between the spinning Arc Reactor core and the 3D Iron Man hologram suit with reactive color shifts.',
+          'Interfaz Holografica 3D',
+          'Esfera animada estilo Siri con efectos visuales reactivos y colores dinamicos.',
         ),
         _featureRow(
           theme,
           Icons.security_rounded,
-          'Cyber Defense & Sentry Mode',
-          'Tactical anti-theft watchdog siren, Code Black emergency lockout, Wi-Fi device audit, and airspace radar.',
+          'Defensa y Modo Centinela',
+          'Alarma antirrobo, bloqueo de emergencia, auditoria de red Wi-Fi y radar de dispositivos.',
         ),
         _featureRow(
           theme,
           Icons.translate_rounded,
-          'Polyglot Diplomat & Optical Solver',
-          'Real-time spoken translation across 14+ languages and camera HUD solver for equations, code, and bills.',
+          'Traduccion y Vision Optica',
+          'Traduccion hablada en tiempo real y escaner de camara para ecuaciones, codigo y facturas.',
         ),
       ],
     );
@@ -275,9 +273,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.accessibility_new_outlined,
-      title: 'Enable screen control',
-      subtitle: 'PrivateAgent works through an Android accessibility service. '
-          'This is what lets it read the screen and tap buttons for you.',
+      title: 'Habilitar control de pantalla',
+      subtitle: 'Zero funciona mediante un servicio de accesibilidad de Android. '
+          'Esto le permite leer la pantalla y tocar botones por ti.',
       children: [
         Card(
           child: Padding(
@@ -295,14 +293,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 Expanded(
                   child: Text(
                     _serviceEnabled
-                        ? 'PrivateAgent Screen Control is enabled'
-                        : 'PrivateAgent Screen Control is OFF',
+                        ? 'Zero Control de Pantalla esta habilitado'
+                        : 'Zero Control de Pantalla esta DESACTIVADO',
                     style: theme.textTheme.titleSmall
                         ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Re-check',
+                  tooltip: 'Verificar',
                   onPressed: _refreshServiceState,
                   icon: const Icon(Icons.refresh),
                 ),
@@ -314,19 +312,19 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         FilledButton.icon(
           onPressed: () => _automation.openAccessibilitySettings(),
           icon: const Icon(Icons.settings_accessibility),
-          label: const Text('Open Accessibility Settings'),
+          label: const Text('Abrir Ajustes de Accesibilidad'),
         ),
         const SizedBox(height: 10),
         OutlinedButton.icon(
           onPressed: () => _automation.openAppInfoSettings(),
           icon: const Icon(Icons.info_outline),
-          label: const Text('Open App Info (Android 13+ restricted settings)'),
+          label: const Text('Info de la App (Android 13+ ajustes restringidos)'),
         ),
         const SizedBox(height: 16),
         Text(
-          'On Android 13 and newer you may need to open App Info → ⋮ menu → '
-          '"Allow restricted settings" first, then enable "PrivateAgent '
-          'Screen Control" under Accessibility → Downloaded apps.',
+          'En Android 13 o superior puede que necesites abrir Info de la App, '
+          'menu de 3 puntos y "Permitir ajustes restringidos" primero, luego '
+          'habilitar "Zero Control de Pantalla" en Accesibilidad, Apps descargadas.',
           style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant, height: 1.5),
         ),
@@ -337,9 +335,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.key_outlined,
-      title: 'Connect an AI brain',
-      subtitle: 'Pick an OpenAI-compatible provider and paste your API key. '
-          'You can change this any time in Settings.',
+      title: 'Conectar cerebro de IA',
+      subtitle: 'Elige un proveedor compatible con OpenAI y pega tu API Key. '
+          'Puedes cambiarlo en cualquier momento en Ajustes.',
       children: [
         Wrap(
           spacing: 8,
@@ -357,31 +355,42 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           ],
         ),
         const SizedBox(height: 16),
+        if (_provider == 'bridge')
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              'Zero Proxy funciona sin API Key. Tu app ya esta lista '
+              'para usar con Gemini Flash y Groq Llama a traves del proxy.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                  color: Colors.green, height: 1.5),
+            ),
+          ),
         if (_provider == 'ollama')
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              'Ollama runs fully on your machine — no API key needed. '
-              'Start it with OLLAMA_HOST=0.0.0.0 ollama serve, then use '
-              'adb reverse tcp:11434 tcp:11434 so the phone can reach it.',
+              'Ollama corre totalmente en tu maquina, no necesita API Key. '
+              'Inicialo con OLLAMA_HOST=0.0.0.0 ollama serve, luego usa '
+              'adb reverse tcp:11434 tcp:11434 para que el telefono lo alcance.',
               style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant, height: 1.5),
             ),
           ),
-        TextField(
-          controller: _apiKeyController,
-          obscureText: true,
-          onChanged: (v) => _settings.setApiKey(v),
-          decoration: const InputDecoration(
-            labelText: 'API key',
-            hintText: 'sk-…',
-            prefixIcon: Icon(Icons.vpn_key_outlined),
+        if (_provider != 'bridge')
+          TextField(
+            controller: _apiKeyController,
+            obscureText: true,
+            onChanged: (v) => _settings.setApiKey(v),
+            decoration: const InputDecoration(
+              labelText: 'API Key',
+              hintText: 'sk-...',
+              prefixIcon: Icon(Icons.vpn_key_outlined),
+            ),
           ),
-        ),
         const SizedBox(height: 12),
         Text(
-          'The key is stored only on this device. The model can be changed '
-          'later (default: ${_settings.model}).',
+          'La clave se guarda solo en este dispositivo. El modelo se puede '
+          'cambiar despues (actual: ${_settings.model}).',
           style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant, height: 1.5),
         ),
@@ -393,15 +402,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.verified_user_outlined,
-      title: 'Optional permissions',
-      subtitle: 'These unlock voice commands, the floating bubble, '
-          'notifications and contact search. Skip anything you don\'t need.',
+      title: 'Permisos opcionales',
+      subtitle: 'Estos desbloquean comandos de voz, la burbuja flotante, '
+          'notificaciones y busqueda de contactos. Omite lo que no necesites.',
       children: [
         _permissionTile(
           theme,
           icon: Icons.mic_none,
-          title: 'Microphone',
-          subtitle: 'Speak tasks instead of typing them',
+          title: 'Microfono',
+          subtitle: 'Dicta tareas en vez de escribirlas',
           onTap: () async {
           await Permission.microphone.request();
         },
@@ -409,8 +418,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _permissionTile(
           theme,
           icon: Icons.notifications_none,
-          title: 'Notifications',
-          subtitle: 'Task progress and completion alerts',
+          title: 'Notificaciones',
+          subtitle: 'Alertas de progreso y tareas completadas',
           onTap: () async {
             await Permission.notification.request();
           },
@@ -418,8 +427,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _permissionTile(
           theme,
           icon: Icons.contacts_outlined,
-          title: 'Contacts',
-          subtitle: '"Call Mom"-style commands',
+          title: 'Contactos',
+          subtitle: 'Comandos tipo "Llama a mama"',
           onTap: () async {
             await Permission.contacts.request();
           },
@@ -427,8 +436,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _permissionTile(
           theme,
           icon: Icons.bubble_chart_outlined,
-          title: 'Floating bubble',
-          subtitle: 'Control the agent while using other apps',
+          title: 'Burbuja flotante',
+          subtitle: 'Controla a Zero mientras usas otras apps',
           onTap: () async {
             await FlutterOverlayWindow.requestPermission();
           },
