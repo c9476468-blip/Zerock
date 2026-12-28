@@ -57,6 +57,10 @@ class MainActivity : FlutterActivity() {
     // Background Media / Music protection (avoids audio-focus theft that pauses YouTube / music players)
     private var mediaSuppressionUntil: Long = 0L
 
+    // Beep suppression: save original volumes, restore after onReadyForSpeech
+    private var savedVolumes: IntArray? = null
+    private var isMutedForBeep = false
+
     private fun isMediaPlaybackActive(): Boolean {
         return try {
             val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
@@ -121,6 +125,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        unmuteBeepTone()
         stopNativeListening()
         try {
             speechRecognizer?.destroy()
@@ -446,21 +451,39 @@ class MainActivity : FlutterActivity() {
         speechRecognizer = null
     }
 
+    private val beepStreams = intArrayOf(
+        AudioManager.STREAM_MUSIC,
+        AudioManager.STREAM_NOTIFICATION,
+        AudioManager.STREAM_SYSTEM,
+        AudioManager.STREAM_RING
+    )
+
     private fun muteBeepTone() {
         try {
             val audio = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
-            audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0)
-            audio.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, AudioManager.ADJUST_MUTE, 0)
-            audio.adjustStreamVolume(AudioManager.STREAM_SYSTEM, AudioManager.ADJUST_MUTE, 0)
+            if (isMutedForBeep) return
+            savedVolumes = IntArray(beepStreams.size) { i ->
+                audio.getStreamVolume(beepStreams[i])
+            }
+            for (stream in beepStreams) {
+                audio.setStreamVolume(stream, 0, 0)
+            }
+            isMutedForBeep = true
         } catch (_: Exception) {}
     }
 
     private fun unmuteBeepTone() {
         try {
+            if (!isMutedForBeep) return
             val audio = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
-            audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0)
-            audio.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, AudioManager.ADJUST_UNMUTE, 0)
-            audio.adjustStreamVolume(AudioManager.STREAM_SYSTEM, AudioManager.ADJUST_UNMUTE, 0)
+            val vols = savedVolumes
+            if (vols != null) {
+                for (i in beepStreams.indices) {
+                    audio.setStreamVolume(beepStreams[i], vols[i], 0)
+                }
+            }
+            savedVolumes = null
+            isMutedForBeep = false
         } catch (_: Exception) {}
     }
 
@@ -483,7 +506,7 @@ class MainActivity : FlutterActivity() {
             val intent = recognitionIntent ?: buildRecognitionIntent()
             muteBeepTone()
             recognizer.startListening(intent)
-            mainHandler.postDelayed({ unmuteBeepTone() }, 1200L)
+            mainHandler.postDelayed({ unmuteBeepTone() }, 2500L)
             android.util.Log.i("ZERO_VOICE", "restartRunnable: recognizer restarted cleanly")
         } catch (e: Exception) {
             android.util.Log.e("ZERO_VOICE", "restartRunnable failed: ${e.message}")
@@ -503,6 +526,7 @@ class MainActivity : FlutterActivity() {
     private val recognitionListener = object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {
             isRestartPending = false
+            mainHandler.postDelayed({ unmuteBeepTone() }, 300L)
             mainHandler.post {
                 speechChannel?.invokeMethod("onSpeechStatus", "listening")
             }
@@ -526,6 +550,7 @@ class MainActivity : FlutterActivity() {
 
         override fun onError(error: Int) {
             android.util.Log.i("ZERO_VOICE", "onError: code=$error, isContinuous=$isContinuousListening")
+            unmuteBeepTone()
             mainHandler.post {
                 speechChannel?.invokeMethod("onSpeechStatus", "error:$error")
             }
@@ -660,7 +685,7 @@ class MainActivity : FlutterActivity() {
                 recognitionIntent = intent
                 muteBeepTone()
                 recognizer.startListening(intent)
-                mainHandler.postDelayed({ unmuteBeepTone() }, 1200L)
+                mainHandler.postDelayed({ unmuteBeepTone() }, 2500L)
                 speechChannel?.invokeMethod("onSpeechStatus", "listening")
             } catch (e: Exception) {
                 unmuteBeepTone()
@@ -676,6 +701,7 @@ class MainActivity : FlutterActivity() {
         isContinuousListening = false
         mainHandler.removeCallbacks(restartRunnable)
         isRestartPending = false
+        unmuteBeepTone()
         mainHandler.post {
             safeCancelAndDestroy()
             speechChannel?.invokeMethod("onSpeechStatus", "notListening")

@@ -409,7 +409,6 @@ class JarvisService extends ChangeNotifier {
     _isInJarvisMode = true;
     _standDown();
     startListening();
-    // Arm mid-air proximity sensor for zero-touch gestures while in JARVIS mode
     unawaited(AirGestureService.instance.start());
     _statusMessage = 'ESPERA // DI "HEY ZERO"';
     notifyListeners();
