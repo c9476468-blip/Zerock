@@ -19,3 +19,10 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Set GEMINI_KEYS secret
+        if: ${{ secrets.GEMINI_API_KEY != '' }}
+        run: echo "${{ secrets.GEMINI_API_KEY }}" | npx wrangler secret put GEMINI_KEYS
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
