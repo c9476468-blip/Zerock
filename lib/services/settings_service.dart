@@ -68,9 +68,9 @@ class SettingsService extends ChangeNotifier {
       model: 'gpt-4o-mini',
     ),
     'gemini': (
-      label: 'Google Gemini',
+      label: 'Google Gemini (directo)',
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-      model: 'gemini-2.0-flash',
+      model: 'gemini-2.5-flash',
     ),
     'openrouter': (
       label: 'OpenRouter',
